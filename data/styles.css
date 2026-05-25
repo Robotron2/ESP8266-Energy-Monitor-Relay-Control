@@ -1,0 +1,151 @@
+:root {
+    --primary: #efeada;
+    --secondary: lightblue;
+    --dark: #607d8b;
+    --light: #f7f7f7;
+    --shadow: 1px 0px 5px darkgray;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--primary);
+    color: var(--dark);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+}
+
+header {
+    background-color: var(--dark);
+    color: #fff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+main {
+    padding: 1%;
+    margin-bottom: 16px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.container h1 {
+    font-weight: 700;
+}
+
+.grid-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 350px));
+    grid-gap: 15px 15px;
+    justify-content: space-between;
+    border-radius: 16px;
+    padding: 4px;
+    margin: 16px 0;
+}
+
+.grid-row .grid-item span {
+    padding: 10px;
+    line-height: 1;
+}
+
+.grid-row .grid-item h3 {
+    font-size: 20px;
+    margin-bottom: 0;
+}
+
+.grid-row .grid-item {
+    transition: filter 0.5s ease;
+    display: flex;
+    cursor: pointer;
+    background: var(--light);
+    box-shadow: var(--shadow);
+    color: var(--dark);
+    text-align: center;
+    font-family: sans-serif;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.chart-container {
+    margin: 20px 0;
+    border-radius: 16px;
+
+}
+
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+}
+
+input:checked+.slider {
+    background-color: var(--dark);
+}
+
+input:checked+.slider:before {
+    transform: translateX(14px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+
+@media only screen and (max-width:755px) {
+    .grid-row {
+        justify-content: center;
+    }
+
+    .container h1 {
+        text-align: center;
+    }
+}
+
+@media only screen and (max-width:700px) {}
+
+@media only screen and (max-width:00px) {}
+
+
+
+
+
+/* <main>< !-- Chart --><div id="chart-power" class="chart-container"></div><div class="container">< !-- Info container --><div class="info-container cards"><div class="info-box card-item"><h3>Power Consumption</h3><p id="power-consumption">0.0 W</p></div><div class="info-box"><h3>Voltage</h3><p id="voltage">0.0 V</p></div><div class="info-box"><h3>Current</h3><p id="current">0.0 A</p></div><div class="info-box"><h3>Energy Consumption</h3><p id="energy-consumption">0.0 kWh</p></div></div>< !-- Controls --><div class="devices-container"><div class="device"><p>Light</p><h4>Relay 1</h4><label class="switch"><input type="checkbox" id="relay1"><span class="slider round"></span></label></div><div class="device"><p>Fan</p><h4>Relay 2</h4><label class="switch"><input type="checkbox" id="relay2"><span class="slider round"></span></label></div><div class="device"><p>Anything</p><h4>Relay 3</h4><label class="switch"><input type="checkbox" id="relay3"><span class="slider round"></span></label></div></div></div></main> */

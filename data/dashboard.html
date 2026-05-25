@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="styles.css">
+        <title>Smart Home Dashboard</title>
+        <script src="highcharts.js"></script>
+        <!-- <script src="https://code.highcharts.com/highcharts.js"></script> -->
+    </head>
+
+    <body>
+        <header>
+            <h2>IoT Home Prototype</h2>
+        </header>
+
+        <main>
+            <div class="container">
+                <!-- Chart -->
+                <div id="chart-power" class="chart-container"></div>
+                <!-- Info container -->
+                <h1>Technical info</h1>
+                <div class="grid-row">
+                    <div class="grid-item">
+                        <span>
+                            <h3>Power Consumption</h3>
+                            <p id="power-consumption">0.0 W</p>
+
+                        </span>
+                    </div>
+                    <div class="grid-item">
+                        <span>
+                            <h3>Voltage</h3>
+                            <p id="voltage">0.0 V</p>
+                        </span>
+                    </div>
+                    <div class="grid-item">
+                        <span>
+                            <h3>Current</h3>
+                            <p id="current">0.0 A</p>
+                        </span>
+                    </div>
+                    <div class="grid-item">
+                        <span>
+                            <h3>Energy Consumption</h3>
+                            <p id="energy-consumption">0.0 kWh</p>
+                        </span>
+                    </div>
+                </div>
+                <!-- Controls -->
+                <h1>Controls</h1>
+                <div class=" grid-row">
+                    <div class=" grid-item">
+                        <span>
+                            <h3>Relay 1</h3>
+                            <p>Light</p>
+                            <label class="switch">
+                                <input type="checkbox" id="relay1">
+                                <span class="slider round"></span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="grid-item">
+                        <span>
+                            <h3>Relay 2</h3>
+                            <p>Fan</p>
+                            <label class="switch">
+                                <input type="checkbox" id="relay2">
+                                <span class="slider round"></span>
+                            </label>
+                        </span>
+                    </div>
+                    <div class="grid-item">
+                        <span>
+                            <h3>Relay 3</h3>
+                            <p>Anything</p>
+                            <label class="switch">
+                                <input type="checkbox" id="relay3">
+                                <span class="slider round"></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <div>
+                    <button id="reset-btn">Reset</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            &copy; Robotron, 2024
+        </footer>
+
+
+        <!-- <script>
+            var webSocket
+            var gateway = `ws://${ window.location.hostname }/ws`
+
+            // Function to initialize WebSocket connection
+            function initWebSocket () {
+                webSocket = new WebSocket( gateway )
+
+                webSocket.onopen = function () {
+                    console.log( 'WebSocket connection opened' )
+                    webSocket.send( JSON.stringify( {action: 'getState'} ) )
+                }
+
+                webSocket.onclose = function () {
+                    console.log( 'WebSocket connection closed' )
+                    setTimeout( initWebSocket, 2000 )
+                }
+
+                webSocket.onmessage = function ( event ) {
+                    var data = JSON.parse( event.data )
+                    console.log( data )
+                    // Update the UI with data
+                    document.getElementById( 'power-consumption' ).innerText = data.power + " W"
+                    document.getElementById( 'voltage' ).innerText = data.voltage + " V"
+                    document.getElementById( 'current' ).innerText = data.current + " A"
+                    document.getElementById( 'energy-consumption' ).innerText = data.energy + " kWh"
+
+                    // Update relays state
+                    document.getElementById( 'relay1' ).checked = data.relay1
+                    document.getElementById( 'relay2' ).checked = data.relay2
+                    document.getElementById( 'relay3' ).checked = data.relay3
+
+                    // Update chart with power data
+                    updateChart( data.powerData )
+                }
+            }
+
+            // Function to update the chart with power data
+            function updateChart ( data ) {
+                chart.series[0].setData( data )
+            }
+
+            document.getElementById( 'relay1' ).addEventListener( 'change', function () {
+                console.log( "relay1" )
+                webSocket.send( JSON.stringify( {action: 'toggleRelay', relay: 'relay1'} ) )
+            } )
+            document.getElementById( 'relay2' ).addEventListener( 'change', function () {
+                console.log( "relay2" )
+                webSocket.send( JSON.stringify( {action: 'toggleRelay', relay: 'relay2'} ) )
+            } )
+            document.getElementById( 'relay3' ).addEventListener( 'change', function () {
+                console.log( "relay3" )
+                webSocket.send( JSON.stringify( {action: 'toggleRelay', relay: 'relay3'} ) )
+            } )
+
+            // Highcharts initialization
+            var chart
+            document.addEventListener( 'DOMContentLoaded', function () {
+                chart = Highcharts.chart( 'chart-power', {
+                    chart: {
+                        type: 'line'
+                    },
+                    title: {
+                        text: 'Power Consumption Over Time'
+                    },
+                    xAxis: {
+                        categories: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+                    },
+                    yAxis: {
+                        title: {
+                            text: 'Power (W)'
+                        }
+                    },
+                    series: [{
+                        name: 'Power Consumption',
+                        data: []
+                    }]
+                } )
+
+                initWebSocket() // Initialize WebSocket after chart is ready
+            } );
+        </script> -->
+
+        <script>
+            var webSocket
+            var gateway = `ws://${ window.location.hostname }/ws`
+            var xIndex = 0 // To track x-axis (time or sequence)
+
+            // Function to initialize WebSocket connection
+            function initWebSocket () {
+                webSocket = new WebSocket( gateway )
+
+                webSocket.onopen = function () {
+                    console.log( 'WebSocket connection opened' )
+                    webSocket.send( JSON.stringify( {action: 'getState'} ) )
+                }
+
+                webSocket.onclose = function () {
+                    console.log( 'WebSocket connection closed' )
+                    setTimeout( initWebSocket, 2000 )
+                }
+
+                webSocket.onmessage = function ( event ) {
+                    var data = JSON.parse( event.data )
+                    console.log( data )
+                    updateChart( data.power )
+                    // Update the UI with data
+                    document.getElementById( 'power-consumption' ).innerText = data.power + " W"
+                    document.getElementById( 'voltage' ).innerText = data.voltage + " V"
+                    document.getElementById( 'current' ).innerText = data.current + " A"
+                    document.getElementById( 'energy-consumption' ).innerText = data.energy + " kWh"
+
+                    // Update relays state
+                    document.getElementById( 'relay1' ).checked = data.relay1
+                    document.getElementById( 'relay2' ).checked = data.relay2
+                    document.getElementById( 'relay3' ).checked = data.relay3
+
+                    // Update chart with power data
+                    updateChart( data.power )
+                }
+            }
+
+            // Function to update the chart with power data
+            function updateChart ( power ) {
+                xIndex++ // Increment x-axis index
+
+                // Add new point to the chart series (power data)
+                chart.series[0].addPoint( power, true, false )
+
+                // Update x-axis with a new category (for sequence or time)
+                chart.xAxis[0].categories.push( xIndex.toString() )
+                chart.xAxis[0].update( {categories: chart.xAxis[0].categories}, true )
+
+                // Force redraw to reflect updates
+                chart.redraw()
+            }
+
+            // Relay control handlers
+            document.getElementById( 'relay1' ).addEventListener( 'change', function () {
+                console.log( "relay1" )
+                webSocket.send( JSON.stringify( {action: 'toggleRelay', relay: 'relay1'} ) )
+            } )
+            document.getElementById( 'relay2' ).addEventListener( 'change', function () {
+                console.log( "relay2" )
+                webSocket.send( JSON.stringify( {action: 'toggleRelay', relay: 'relay2'} ) )
+            } )
+            document.getElementById( 'relay3' ).addEventListener( 'change', function () {
+                console.log( "relay3" )
+                webSocket.send( JSON.stringify( {action: 'toggleRelay', relay: 'relay3'} ) )
+            } )
+            document.getElementById( 'reset-btn' ).addEventListener( 'click', function () {
+                console.log( "reset" )
+                webSocket.send( JSON.stringify( {action: 'reset'} ) )
+            } )
+
+            // Highcharts initialization
+            var chart
+            document.addEventListener( 'DOMContentLoaded', function () {
+                chart = Highcharts.chart( 'chart-power', {
+                    chart: {
+                        type: 'line'
+                    },
+                    title: {
+                        text: 'Power Consumption Over Time'
+                    },
+                    xAxis: {
+                        categories: [] // Start with an empty category array
+                    },
+                    yAxis: {
+                        title: {
+                            text: 'Power (W)'
+                        }
+                    },
+                    series: [{
+                        name: 'Power Consumption',
+                        data: [] // Start with an empty data array
+                    }]
+                } )
+
+                initWebSocket() // Initialize WebSocket after chart is ready
+            } );
+        </script>
+
+    </body>
+
+</html>
