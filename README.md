@@ -289,18 +289,16 @@ Browser Dashboard
 
 ## Documentation
 
-Additional documentation can be found in the `docs/` directory.
+Detailed project documentation is available in the `docs` directory:
 
-| Document                  | Description                     |
-| ------------------------- | ------------------------------- |
-| ARCHITECTURE.md           | System architecture             |
-| COMMUNICATION_PROTOCOL.md | I²C and WebSocket communication |
-| ENERGY_MONITORING.md      | Power and energy calculations   |
-| EEPROM_STORAGE.md         | EEPROM storage design           |
-| WEB_DASHBOARD.md          | Dashboard architecture          |
-| TROUBLESHOOTING.md        | Common issues and solutions     |
-
----
+| Document                                                 | Description                                      |
+| -------------------------------------------------------- | ------------------------------------------------ |
+| [Architecture](docs/ARCHITECTURE.md)                     | System architecture and component interactions   |
+| [Communication Protocol](docs/COMMUNICATION_PROTOCOL.md) | I²C and WebSocket communication details          |
+| [Energy Monitoring](docs/ENERGY_MONITORING.md)           | Voltage, current, power, and energy calculations |
+| [EEPROM Storage](docs/EEPROM_STORAGE.md)                 | Persistent data storage design                   |
+| [Web Dashboard](docs/WEB_DASHBOARD.md)                   | Dashboard architecture and SPIFFS deployment     |
+| [Troubleshooting](docs/TROUBLESHOOTING.md)               | Common issues and debugging steps                |
 
 ## License
 
